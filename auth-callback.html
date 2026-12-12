@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>라잇나잇 쿠폰 로그인</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero small">
+<div class="moon">☾</div>
+<h1 id="title">로그인 완료</h1>
+</header>
+<main style="text-align:center">
+<p id="msg">아래 버튼을 눌러 앱으로 돌아가세요.</p>
+<p><a id="go" href="#" style="display:inline-block;background:#f5a524;color:#1c1f3a;font-weight:700;font-size:18px;padding:16px 36px;border-radius:14px;text-decoration:none">앱으로 돌아가기</a></p>
+</main>
+<script>
+(function () {
+var p = new URLSearchParams(location.search);
+var app = p.get('app') || 'rightnight://auth-callback';
+var ok = /^rightnight:\/\//.test(app) || /^exps?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(app);
+var go = document.getElementById('go');
+if (!ok) {
+document.getElementById('title').textContent = '잘못된 요청';
+document.getElementById('msg').textContent = '올바르지 않은 주소입니다.';
+go.style.display = 'none';
+return;
+}
+if (p.get('error')) {
+document.getElementById('title').textContent = '로그인 실패';
+document.getElementById('msg').textContent = '앱으로 돌아가 다시 시도해 주세요.';
+}
+p.delete('app');
+var q = p.toString();
+go.href = app + (q ? (app.indexOf('?') < 0 ? '?' : '&') + q : '') + location.hash;
+})();
+</script>
+</body>
+</html>
